@@ -21,10 +21,10 @@ cards:
     content: |
       {% set einsaetze = state_attr('sensor.kreis_steinfurt_laufende_einsatze', 'einsaetze') or [] %}
       {% if einsaetze | count > 0 %}
-      | Beginn | Ort | Einsatzart | Zustand |
-      | :--- | :--- | :--- | :--- |
+      | Einsatz-Nr. | Beginn | Ort | Einsatzart | Zustand |
+      | :--- | :--- | :--- | :--- | :--- |
       {% for e in einsaetze | sort(attribute='beginn_iso', reverse=true) -%}
-      | {{ e.beginn }} | {{ e.ort }} | **{{ e.einsatzart }}** | *{{ e.status }}* |
+      | [{{ e.einsatznummer }}](/developer-tools/state?entity_id=sensor.kreis_steinfurt_einsatz_{{ e.einsatznummer }}) | {{ e.beginn }} | {{ e.ort }} | **{{ e.einsatzart }}** | *{{ e.status }}* |
       {% endfor %}
       {% else %}
       Aktuell keine aktiven Alarme im ausgewählten Gebiet.
@@ -35,10 +35,10 @@ cards:
     content: |
       {% set historie = state_attr('sensor.kreis_steinfurt_einsatzhistorie', 'einsaetze') or [] %}
       {% if historie | count > 0 %}
-      | Beginn | Ort | Einsatzart | Zustand |
-      | :--- | :--- | :--- | :--- | :--- |
+      | Einsatz-Nr. | Beginn | Ort | Einsatzart | Zustand | Einsatzdauer* |
+      | :--- | :--- | :--- | :--- | :--- | :--- |
       {% for e in historie[:20] -%}
-      | {{ e.beginn }} | {{ e.ort }} | **{{ e.einsatzart }}** | {{ e.status }} |
+      | [{{ e.einsatznummer }}](/developer-tools/state?entity_id=sensor.kreis_steinfurt_einsatz_{{ e.einsatznummer }}) | {{ e.beginn }} | {{ e.ort }} | **{{ e.einsatzart }}** | {{ e.status }} | {{ e.einsatzzeit_bis_abschluss_erkannt or '–' }} |
       {% endfor %}
       {% if historie | count > 20 %}
       _Es werden die neuesten 20 von {{ historie | count }} gespeicherten Einsätzen gezeigt._
@@ -46,3 +46,5 @@ cards:
       {% else %}
       Für das ausgewählte Gebiet ist noch keine Einsatzhistorie gespeichert.
       {% endif %}
+
+      *Einsatzzeit bis die Integration den Status „abgeschlossen“ erstmals erkannt hat; keine echte Endzeit der Quelle.

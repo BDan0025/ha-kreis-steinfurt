@@ -2,6 +2,9 @@
 # Die angezeigte Position folgt der Einstellung „Kartenposition für Einsätze“.
 type: map
 title: Letzter Einsatz – Kartenposition
+grid_options:
+  columns: full
+  rows: 6
 entities:
   - entity: sensor.kreis_steinfurt_letzter_einsatz
 default_zoom: 11

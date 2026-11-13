@@ -48,6 +48,19 @@ Lege im Dashboard über **Ansicht hinzufügen** eine Ansicht an, aktiviere **Unt
 | [`lovelace_cards.yaml`](../examples/lovelace_cards.yaml) | bisheriges Gesamtbeispiel |
 
 > Listen-Karten benötigen den Schalter **Listen mit Einsatzdetails in den Attributen speichern**. Die Listen sind zum Schutz der Datenbank auf 50 Einträge, die Orts-Historie auf 25 Einträge begrenzt.
+Die Spalte **Einsatz-Nr.** ist ein direkter Link zur einzelnen Einsatz-Entität unter **Entwicklerwerkzeuge → Zustände**. Dafür muss in der Integration **Für jeden Einsatz eine eigene Entität anlegen** aktiviert sein. Die Einsatzdauer wird nur angezeigt, wenn die Integration den Wechsel auf `abgeschlossen` selbst beobachtet hat; sie ist keine von der Quelle gelieferte Endzeit.
+
+## Karten in einem Sections-Dashboard
+
+Die beiden Karten-Vorlagen verwenden eine volle Breite und sechs Zeilen:
+
+```yaml
+grid_options:
+  columns: full
+  rows: 6
+```
+
+Das ist bei einem Sections-Dashboard wichtig: Mit `rows: auto` kann eine eingebaute Kartenansicht auf die Titelzeile zusammenschrumpfen. Die feste Höhe sorgt dafür, dass die Karte sichtbar bleibt. Bei Bedarf kannst du `rows: 6` für mehr oder weniger Kartenhöhe anpassen.
 
 ## Abschlusszeit richtig lesen
 

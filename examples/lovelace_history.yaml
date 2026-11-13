@@ -4,10 +4,10 @@ title: Einsatzhistorie
 content: |-
   {% set historie = state_attr('sensor.kreis_steinfurt_einsatzhistorie', 'einsaetze') or [] %}
   {% if historie | count > 0 %}
-  | Beginn | Ort | Einsatzart | Zustand | Einsatzzeit* |
-  | :--- | :--- | :--- | :--- | :--- |
+  | Einsatz-Nr. | Beginn | Ort | Einsatzart | Zustand | Einsatzdauer* |
+  | :--- | :--- | :--- | :--- | :--- | :--- |
   {% for e in historie[:20] -%}
-  | {{ e.beginn }} | {{ e.ort }} | **{{ e.einsatzart }}** | {{ e.status }} | {{ e.einsatzzeit_bis_abschluss_erkannt or '–' }} |
+  | [{{ e.einsatznummer }}](/developer-tools/state?entity_id=sensor.kreis_steinfurt_einsatz_{{ e.einsatznummer }}) | {{ e.beginn }} | {{ e.ort }} | **{{ e.einsatzart }}** | {{ e.status }} | {{ e.einsatzzeit_bis_abschluss_erkannt or '–' }} |
   {% endfor %}
   <small>* Bis die Integration den Status „abgeschlossen“ erstmals erkannt hat; keine echte Endzeit der Quelle.</small>
   {% else %}

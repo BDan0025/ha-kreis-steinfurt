@@ -3,6 +3,9 @@
 # "Stadtmittelpunkt" wird der Mittelpunkt des Einsatzorts verwendet.
 type: map
 title: Letzte 10 Einsätze – Karte
+grid_options:
+  columns: full
+  rows: 6
 auto_fit: true
 entities:
   - entity: sensor.kreis_steinfurt_kartenpunkt_1
